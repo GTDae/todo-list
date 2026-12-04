@@ -2,6 +2,8 @@
 
 The Todo List project from [The Odin Project](https://www.theodinproject.com/lessons/node-path-javascript-todo-list), JavaScript course. Todos grouped into projects, saved in the browser.
 
+![The todo list with its projects and tasks](docs/screenshot.jpg)
+
 **Live:** https://gtdae.github.io/todo-list/
 
 ## What it does
