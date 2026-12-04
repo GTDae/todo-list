@@ -1,0 +1,150 @@
+/* GTHD colours. No Flare Amber. */
+:root {
+  --ink: #060a0c;
+  --panel: #0d1517;
+  --line: #1d2b2f;
+  --text: #d7e3e0;
+  --muted: #8aa39d;
+  --green: #3dff8f;
+  --red: #ff6b6b;
+  --blue: #6bb8ff;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; }
+[hidden] { display: none !important; }
+
+body {
+  display: grid;
+  grid-template-columns: 17rem 1fr;
+  min-height: 100vh;
+  background: var(--ink);
+  color: var(--text);
+  font-family: system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+}
+
+button, input, select, textarea { font: inherit; color: inherit; }
+ul { padding: 0; list-style: none; }
+
+button {
+  padding: 0.45rem 0.9rem;
+  background: none;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+button:hover { border-color: var(--green); }
+:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+.primary { background: var(--green); border-color: var(--green); color: var(--ink); font-weight: 700; }
+.quiet { color: var(--muted); font-size: 0.85rem; }
+.quiet:hover { color: var(--red); border-color: var(--red); }
+.row { display: flex; gap: 0.5rem; align-items: center; }
+.row.end { justify-content: flex-end; margin-top: 1.25rem; }
+
+input[type="text"], input[type="date"], select, textarea {
+  width: 100%;
+  padding: 0.45rem 0.6rem;
+  background: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  color-scheme: dark;
+}
+
+.sidebar {
+  padding: 1.5rem 1rem;
+  background: var(--panel);
+  border-right: 1px solid var(--line);
+}
+
+.sidebar h1 { margin-bottom: 1.5rem; color: var(--green); font-size: 1.5rem; }
+.sidebar h2, .project-form label { color: var(--muted); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+.projects { display: grid; gap: 0.25rem; margin: 0.5rem 0 1.5rem; }
+
+.project {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  border-color: transparent;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.project.current { border-color: var(--green); color: var(--green); }
+.count { color: var(--muted); }
+.project-form .row { margin-top: 0.35rem; }
+
+main { padding: 1.5rem clamp(1rem, 4vw, 3rem); }
+
+.project-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.project-header h2 { font-size: 1.75rem; overflow-wrap: anywhere; }
+.todos { display: grid; gap: 0.5rem; max-width: 52rem; }
+
+/* checkbox | title and due date | priority badge | delete */
+.todo {
+  display: grid;
+  grid-template-columns: auto 1fr auto auto;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 0.75rem;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-left: 5px solid var(--muted);
+  border-radius: 4px;
+}
+
+/* Priority shows as the left edge colour and also as a word, so it never depends on colour alone. */
+.priority-high { border-left-color: var(--red); }
+.priority-medium { border-left-color: var(--blue); }
+.priority-low { border-left-color: var(--muted); }
+
+.todo input[type="checkbox"] { width: 1.15rem; height: 1.15rem; accent-color: var(--green); }
+
+.open {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  border-color: transparent;
+  text-align: left;
+}
+
+.title { font-weight: 600; overflow-wrap: anywhere; }
+.due { color: var(--muted); font-size: 0.85rem; }
+.due.overdue { color: var(--red); font-weight: 700; }
+.badge { color: var(--muted); font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; }
+.done .title { color: var(--muted); text-decoration: line-through; }
+.done { border-left-color: var(--line); }
+.empty { color: var(--muted); }
+
+dialog {
+  width: min(30rem, calc(100vw - 2rem));
+  margin: auto;
+  padding: 1.5rem;
+  background: var(--panel);
+  color: var(--text);
+  border: 1px solid var(--green);
+  border-radius: 6px;
+}
+
+dialog::backdrop { background: rgb(0 0 0 / 0.7); }
+dialog h2 { margin-bottom: 1rem; color: var(--green); }
+.field { display: flex; flex-direction: column; gap: 0.2rem; margin-bottom: 0.9rem; font-size: 0.9rem; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+/* On a narrow screen the sidebar sits above the list. */
+@media (max-width: 44rem) {
+  body { grid-template-columns: 1fr; }
+  .sidebar { border-right: none; border-bottom: 1px solid var(--line); }
+  .todo { grid-template-columns: auto 1fr auto; }
+  .badge { display: none; }
+}
