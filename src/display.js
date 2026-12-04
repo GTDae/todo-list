@@ -36,7 +36,10 @@ export default function createDisplay(app) {
       const button = element("button", "", "project");
       button.type = "button";
       button.dataset.projectId = project.id;
-      button.append(element("span", project.name), element("span", String(project.openCount), "count"));
+      button.append(
+        element("span", project.name),
+        element("span", String(project.openCount), "count"),
+      );
       if (project.id === currentProject().id) {
         button.classList.add("current");
         button.setAttribute("aria-current", "true");
@@ -136,9 +139,10 @@ export default function createDisplay(app) {
   deleteProjectButton.addEventListener("click", () => {
     const project = currentProject();
     const count = project.todos.length;
-    const question = count === 0
-      ? `Delete the project "${project.name}"?`
-      : `Delete the project "${project.name}" and the ${count} todo${count === 1 ? "" : "s"} in it?`;
+    const question =
+      count === 0
+        ? `Delete the project "${project.name}"?`
+        : `Delete the project "${project.name}" and the ${count} todo${count === 1 ? "" : "s"} in it?`;
     if (!window.confirm(question)) return;
     app.deleteProject(project.id);
     currentProjectId = app.getDefaultProject().id;

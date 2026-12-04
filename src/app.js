@@ -97,8 +97,15 @@ export default function createApp(storage) {
   start();
 
   return {
-    getProjects, getProject, getDefaultProject,
-    addProject, deleteProject,
-    addTodo, updateTodo, toggleTodo, deleteTodo, moveTodo,
+    getProjects,
+    getProject,
+    getDefaultProject,
+    addProject,
+    deleteProject,
+    addTodo,
+    updateTodo,
+    toggleTodo,
+    deleteTodo,
+    moveTodo,
   };
 }

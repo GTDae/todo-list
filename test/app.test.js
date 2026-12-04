@@ -19,19 +19,41 @@ const fresh = (store = fakeStore()) => ({ store, app: createApp(createStorage(st
 
 test("first run creates a default project and saves it", () => {
   const { store, app } = fresh();
-  assert.deepEqual(app.getProjects().map((p) => p.name), ["Inbox"]);
+  assert.deepEqual(
+    app.getProjects().map((p) => p.name),
+    ["Inbox"],
+  );
   assert.equal(JSON.parse(store.map.get(KEY))[0].name, "Inbox");
 });
 
 test("bad saved data does not crash the app", () => {
-  for (const bad of ["not json", "{}", "[]", "null", '[{"name":""}]', '[{"name":"ok","todos":[{"title":""}]}]', "42"]) {
+  for (const bad of [
+    "not json",
+    "{}",
+    "[]",
+    "null",
+    '[{"name":""}]',
+    '[{"name":"ok","todos":[{"title":""}]}]',
+    "42",
+  ]) {
     const { app } = fresh(fakeStore({ [KEY]: bad }));
-    assert.deepEqual(app.getProjects().map((p) => p.name), ["Inbox"], bad);
+    assert.deepEqual(
+      app.getProjects().map((p) => p.name),
+      ["Inbox"],
+      bad,
+    );
   }
 });
 
 test("a store that throws does not crash the app", () => {
-  const broken = { getItem() { throw new Error("blocked"); }, setItem() { throw new Error("full"); } };
+  const broken = {
+    getItem() {
+      throw new Error("blocked");
+    },
+    setItem() {
+      throw new Error("full");
+    },
+  };
   const app = createApp(createStorage(broken));
   const todo = app.addTodo(app.getDefaultProject().id, { title: "Still works" });
   assert.equal(app.getDefaultProject().getTodo(todo.id).title, "Still works");
@@ -41,16 +63,28 @@ test("every change is saved, and a second app loads it all back", () => {
   const { store, app } = fresh();
   const inbox = app.getDefaultProject();
   const braai = app.addProject("Braai");
-  const wood = app.addTodo(braai.id, { title: "Buy wood", dueDate: "2026-12-24", priority: "high", description: "Two bags", notes: "kameeldoring" });
+  const wood = app.addTodo(braai.id, {
+    title: "Buy wood",
+    dueDate: "2026-12-24",
+    priority: "high",
+    description: "Two bags",
+    notes: "kameeldoring",
+  });
   const salt = app.addTodo(inbox.id, { title: "Buy salt" });
   app.toggleTodo(inbox.id, salt.id);
   app.updateTodo(braai.id, wood.id, { priority: "low" });
 
   const again = createApp(createStorage(store));
-  assert.deepEqual(again.getProjects().map((p) => p.name), ["Inbox", "Braai"]);
+  assert.deepEqual(
+    again.getProjects().map((p) => p.name),
+    ["Inbox", "Braai"],
+  );
   const loaded = again.getProject(braai.id).getTodo(wood.id);
   assert.equal(loaded instanceof Todo, true);
-  assert.deepEqual([loaded.title, loaded.dueDate, loaded.priority, loaded.description, loaded.notes, loaded.done], ["Buy wood", "2026-12-24", "low", "Two bags", "kameeldoring", false]);
+  assert.deepEqual(
+    [loaded.title, loaded.dueDate, loaded.priority, loaded.description, loaded.notes, loaded.done],
+    ["Buy wood", "2026-12-24", "low", "Two bags", "kameeldoring", false],
+  );
   assert.equal(again.getDefaultProject().getTodo(salt.id).done, true);
   again.toggleTodo(inbox.id, salt.id); // methods are back
   assert.equal(again.getDefaultProject().getTodo(salt.id).done, false);

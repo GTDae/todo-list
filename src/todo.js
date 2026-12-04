@@ -19,7 +19,11 @@ function clean(changes) {
   }
   // A due date is the text a date input gives, like "2026-12-24", or "" for none.
   // Keeping it as text means it survives a trip through JSON unchanged.
-  if (result.dueDate !== undefined && result.dueDate !== "" && !/^\d{4}-\d{2}-\d{2}$/.test(result.dueDate)) {
+  if (
+    result.dueDate !== undefined &&
+    result.dueDate !== "" &&
+    !/^\d{4}-\d{2}-\d{2}$/.test(result.dueDate)
+  ) {
     throw new Error("Due date must look like 2026-12-24");
   }
   return result;
@@ -28,9 +32,20 @@ function clean(changes) {
 export default class Todo {
   // Takes one object, so a new todo and one read back from storage
   // are built the same way: new Todo(data).
-  constructor({ id = crypto.randomUUID(), title, description = "", dueDate = "", priority = "medium", notes = "", done = false }) {
+  constructor({
+    id = crypto.randomUUID(),
+    title,
+    description = "",
+    dueDate = "",
+    priority = "medium",
+    notes = "",
+    done = false,
+  }) {
     this.id = id;
-    Object.assign(this, clean({ title: title ?? "", description, dueDate, priority, notes, done: Boolean(done) }));
+    Object.assign(
+      this,
+      clean({ title: title ?? "", description, dueDate, priority, notes, done: Boolean(done) }),
+    );
   }
 
   toggleDone() {

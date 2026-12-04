@@ -7,7 +7,10 @@ test("a todo gets defaults and a unique id", () => {
   const a = new Todo({ title: "  Buy wood  " });
   const b = new Todo({ title: "Buy firelighters" });
   assert.equal(a.title, "Buy wood");
-  assert.deepEqual([a.description, a.dueDate, a.priority, a.notes, a.done], ["", "", "medium", "", false]);
+  assert.deepEqual(
+    [a.description, a.dueDate, a.priority, a.notes, a.done],
+    ["", "", "medium", "", false],
+  );
   assert.notEqual(a.id, b.id);
 });
 
@@ -22,7 +25,10 @@ test("update changes only what it is given and never the id", () => {
   const todo = new Todo({ title: "Marinate chops", priority: "low" });
   const { id } = todo;
   todo.update({ priority: "high", dueDate: "2026-12-24", id: "hacked", extra: 1 });
-  assert.deepEqual([todo.title, todo.priority, todo.dueDate, todo.id], ["Marinate chops", "high", "2026-12-24", id]);
+  assert.deepEqual(
+    [todo.title, todo.priority, todo.dueDate, todo.id],
+    ["Marinate chops", "high", "2026-12-24", id],
+  );
   assert.equal("extra" in todo, false);
 });
 
@@ -62,7 +68,12 @@ test("openCount ignores finished todos", () => {
 
 test("a project survives JSON and its todos get their methods back", () => {
   const project = new Project({ name: "Braai" });
-  project.addTodo({ title: "Buy wood", dueDate: "2026-12-24", priority: "high", notes: "kameeldoring" });
+  project.addTodo({
+    title: "Buy wood",
+    dueDate: "2026-12-24",
+    priority: "high",
+    notes: "kameeldoring",
+  });
   const revived = new Project(JSON.parse(JSON.stringify(project)));
   assert.deepEqual(JSON.parse(JSON.stringify(revived)), JSON.parse(JSON.stringify(project)));
   assert.equal(revived.todos[0] instanceof Todo, true);

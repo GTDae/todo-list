@@ -17,13 +17,13 @@ The Todo List project from [The Odin Project](https://www.theodinproject.com/les
 
 The brief's main rule is to keep the application logic away from the page code. Three layers, each handed the one below it in `src/index.js`:
 
-| File | Knows about | Touches the page? |
-|------|-------------|-------------------|
-| `src/todo.js`, `src/project.js` | What a todo and a project are, and what counts as valid | No |
-| `src/storage.js` | `localStorage` and JSON | No |
-| `src/app.js` | Every change a user can make. Saves after each one | No |
-| `src/dates.js` | Turning a due date into words, with [date-fns](https://date-fns.org/) | No |
-| `src/display.js` | The page. Asks `app` for a change, then redraws | Yes, the only one |
+| File                            | Knows about                                                           | Touches the page? |
+| ------------------------------- | --------------------------------------------------------------------- | ----------------- |
+| `src/todo.js`, `src/project.js` | What a todo and a project are, and what counts as valid               | No                |
+| `src/storage.js`                | `localStorage` and JSON                                               | No                |
+| `src/app.js`                    | Every change a user can make. Saves after each one                    | No                |
+| `src/dates.js`                  | Turning a due date into words, with [date-fns](https://date-fns.org/) | No                |
+| `src/display.js`                | The page. Asks `app` for a change, then redraws                       | Yes, the only one |
 
 Two details worth knowing:
 
@@ -37,6 +37,8 @@ npm install
 npm test         # 17 tests of the logic, no browser needed
 npm run dev      # dev server on http://localhost:8080
 npm run build    # production build into dist
+npm run lint     # ESLint: looks for likely mistakes
+npm run format   # Prettier: rewrites every file in one consistent layout
 ```
 
 Deployed the same way as the Restaurant Page: `dist` is pushed to a `gh-pages` branch with `git subtree`.
